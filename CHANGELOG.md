@@ -1,13 +1,19 @@
 Yii Framework 2 HTTP client extension Change Log
 ================================================
 
-2.0.18 under development
+2.0.19 under development
 ------------------------
 
-- Enh #271: Mask sensitive request headers in log and profile messages (samdark)
+
+
+2.0.18 December 15, 2026
+------------------------
+
 - Bug #266: Fix union types in PHPDoc annotations (mspirkov)
 - Bug #267: Fix `@property` annotations in `Client`, `Message`, `Request` and `HttpClientPanel` (@mspirkov)
+- Enh #271: Mask sensitive request headers in log and profile messages (samdark)
 - Enh #269: Add the missing `@property` tags (mspirkov)
+
 
 2.0.17 May 25, 2026
 -------------------
