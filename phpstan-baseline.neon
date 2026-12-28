@@ -1,6 +1,18 @@
 parameters:
 	ignoreErrors:
 		-
+			message: '#^Call to an undefined method object\:\:setContent\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/Client.php
+
+		-
+			message: '#^Call to an undefined method object\:\:setHeaders\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/Client.php
+
+		-
 			message: '#^Class yii\\httpclient\\Client has PHPDoc tag @property for property \$transport with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
@@ -15,6 +27,12 @@ parameters:
 		-
 			message: '#^Method yii\\httpclient\\Client\:\:beforeSend\(\) has no return type specified\.$#'
 			identifier: missingType.return
+			count: 1
+			path: src/Client.php
+
+		-
+			message: '#^Method yii\\httpclient\\Client\:\:createRequest\(\) should return yii\\httpclient\\Request but returns object\.$#'
+			identifier: return.type
 			count: 1
 			path: src/Client.php
 
@@ -51,6 +69,12 @@ parameters:
 		-
 			message: '#^Method yii\\httpclient\\Client\:\:createResponse\(\) has parameter \$headers with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
+			count: 1
+			path: src/Client.php
+
+		-
+			message: '#^Method yii\\httpclient\\Client\:\:createResponse\(\) should return yii\\httpclient\\Response but returns object\.$#'
+			identifier: return.type
 			count: 1
 			path: src/Client.php
 
@@ -99,6 +123,24 @@ parameters:
 		-
 			message: '#^Method yii\\httpclient\\Client\:\:get\(\) has parameter \$url with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
+			count: 1
+			path: src/Client.php
+
+		-
+			message: '#^Method yii\\httpclient\\Client\:\:getFormatter\(\) should return yii\\httpclient\\FormatterInterface but returns object\.$#'
+			identifier: return.type
+			count: 1
+			path: src/Client.php
+
+		-
+			message: '#^Method yii\\httpclient\\Client\:\:getParser\(\) should return yii\\httpclient\\ParserInterface but returns object\.$#'
+			identifier: return.type
+			count: 1
+			path: src/Client.php
+
+		-
+			message: '#^Method yii\\httpclient\\Client\:\:getTransport\(\) should return yii\\httpclient\\Transport but returns object\.$#'
+			identifier: return.type
 			count: 1
 			path: src/Client.php
 
@@ -217,7 +259,7 @@ parameters:
 			path: src/Client.php
 
 		-
-			message: '#^Parameter \#1 \$type of static method yii\\BaseYii\<yii\\web\\IdentityInterface\>\:\:createObject\(\) expects array\{class\?\: class\-string\<mixed\>, __class\?\: class\-string\<mixed\>, \.\.\.\}\|\(callable\(\)\: mixed\)\|class\-string\<mixed\>, array\|\(callable\(\)\: mixed\)\|string given\.$#'
+			message: '#^Parameter \#1 \$type of static method yii\\BaseYii\<yii\\web\\IdentityInterface\>\:\:createObject\(\) expects array\{class\?\: class\-string\<object\>, __class\?\: class\-string\<object\>, \.\.\.\}\|\(callable\(\)\: object\)\|class\-string\<object\>, array\|\(callable\(\)\: mixed\)\|string given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/Client.php
@@ -232,6 +274,12 @@ parameters:
 			message: '#^Parameter \#3 \$data of method yii\\httpclient\\Client\:\:createRequestShortcut\(\) expects array\|string, null given\.$#'
 			identifier: argument.type
 			count: 2
+			path: src/Client.php
+
+		-
+			message: '#^Property yii\\httpclient\\Client\:\:\$_transport \(array\|\(callable\(\)\: mixed\)\|string\|yii\\httpclient\\Transport\) does not accept object\.$#'
+			identifier: assign.propertyType
+			count: 1
 			path: src/Client.php
 
 		-
@@ -262,12 +310,6 @@ parameters:
 			message: '#^Property yii\\httpclient\\Client\:\:\$responseConfig type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
-			path: src/Client.php
-
-		-
-			message: '#^Unable to resolve the template type T in call to static method yii\\BaseYii\<yii\\web\\IdentityInterface\>\:\:createObject\(\)$#'
-			identifier: argument.templateType
-			count: 4
 			path: src/Client.php
 
 		-
@@ -399,12 +441,6 @@ parameters:
 		-
 			message: '#^Method yii\\httpclient\\Message\:\:setHeaders\(\) has parameter \$headers with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
-			count: 1
-			path: src/Message.php
-
-		-
-			message: '#^Offset mixed on \*NEVER\* in isset\(\) always exists and is not nullable\.$#'
-			identifier: isset.offset
 			count: 1
 			path: src/Message.php
 
@@ -637,12 +673,6 @@ parameters:
 			path: src/Request.php
 
 		-
-			message: '#^Argument of an invalid type array\<string\>\|null supplied for foreach, only iterables are supported\.$#'
-			identifier: foreach.nonIterable
-			count: 1
-			path: src/Response.php
-
-		-
 			message: '#^Call to function is_string\(\) with string will always evaluate to true\.$#'
 			identifier: function.alreadyNarrowedType
 			count: 1
@@ -721,7 +751,7 @@ parameters:
 			path: src/XmlParser.php
 
 		-
-			message: '#^Parameter \#2 \$subject of function preg_match expects string, string\|null given\.$#'
+			message: '#^Parameter \#2 \$subject of function preg_match expects string, string\|false given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/XmlParser.php
@@ -855,12 +885,6 @@ parameters:
 		-
 			message: '#^Property yii\\httpclient\\debug\\HttpClientPanel\:\:\$_timings type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
-			count: 1
-			path: src/debug/HttpClientPanel.php
-
-		-
-			message: '#^Unable to resolve the template type T in call to static method yii\\di\\Instance\:\:ensure\(\)$#'
-			identifier: argument.templateType
 			count: 1
 			path: src/debug/HttpClientPanel.php
 
