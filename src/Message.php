@@ -342,11 +342,7 @@ class Message extends Component
      */
     public function toString()
     {
-        $result = '';
-        if ($this->hasHeaders()) {
-            $headers = $this->composeHeaderLines();
-            $result .= implode("\n", $headers);
-        }
+        $result = implode("\n", $this->composeHeaderLines());
 
         $content = $this->getContent();
         if ($content !== null) {

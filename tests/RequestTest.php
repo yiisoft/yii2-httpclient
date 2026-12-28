@@ -227,6 +227,42 @@ EOL;
     }
 
     /**
+     * @depends testToString
+     *
+     * @see https://github.com/yiisoft/yii2-httpclient/issues/200
+     */
+    public function testToStringWithCookies(): void
+    {
+        $request = new Request([
+            'client' => new Client(),
+            'method' => 'GET',
+            'url' => 'http://domain.com/test',
+        ]);
+        $this->assertSame('GET http://domain.com/test', $request->toString());
+
+        $request->setCookies([
+            [
+                'name' => 'some',
+                'value' => 'foo',
+            ],
+        ]);
+        $this->assertSame("GET http://domain.com/test\nCookie: some=foo", $request->toString());
+
+        // composing the string should not affect the request itself
+        $this->assertFalse($request->hasHeaders());
+        $this->assertSame(['Cookie: some=foo'], $request->composeHeaderLines());
+
+        $request->setContent('some content');
+        $this->assertSame("GET http://domain.com/test\nCookie: some=foo\n\nsome content", $request->toString());
+
+        $request->addHeaders(['X-Test' => 'bar']);
+        $this->assertSame(
+            "GET http://domain.com/test\nX-Test: bar\nCookie: some=foo\n\nsome content",
+            $request->toString()
+        );
+    }
+
+    /**
      * Data provider for [[testGetFullUrl()]]
      * @return array test data
      */

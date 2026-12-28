@@ -4,6 +4,7 @@ Yii Framework 2 HTTP client extension Change Log
 2.0.19 under development
 ------------------------
 
+- Bug #200: Fix `Request::toString()` omitting cookies when no other headers are set (@omarkhan2217)
 
 
 2.0.18 December 15, 2026
